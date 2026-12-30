@@ -71,12 +71,10 @@ if section == "Overview":
         st.markdown('<div class="initials">NA</div>', unsafe_allow_html=True)
 
     st.markdown("### At a glance")
-    metric_columns = st.columns(4)
+    metric_columns = st.columns(2)
     metrics = [
         ("20+", "Years of experience"),
         ("16+", "Engineers mentored"),
-        ("80%", "Less manual log analysis"),
-        ("5,000+", "Automated tests supported"),
     ]
     for column, (value, label) in zip(metric_columns, metrics):
         with column:
