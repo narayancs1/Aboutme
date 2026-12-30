@@ -46,75 +46,77 @@ with st.sidebar:
     st.caption("AI Engineering · Architecture · Leadership")
     st.markdown("📍 Columbus, Ohio, USA")
     st.divider()
-    st.markdown("**Explore this portfolio**")
-    section = st.radio(
-        "Portfolio sections",
-        ["Overview", "AI innovations", "Career journey", "Credentials"],
-        label_visibility="collapsed",
-    )
+    st.markdown("**Portfolio contents**")
+    st.markdown("Overview  ·  AI innovations  ·  Career journey  ·  Credentials")
     st.divider()
     st.caption("Building intelligent systems. Delivering enterprise impact.")
 
-if section == "Overview":
-    left, right = st.columns([5, 1], vertical_alignment="center")
-    with left:
-        st.markdown('<div class="eyebrow">AI Engineering & Leadership</div>', unsafe_allow_html=True)
-        st.markdown('<div class="hero-title">Narayanan<br>Anbalagan</div>', unsafe_allow_html=True)
-        st.markdown('<div class="hero-subtitle">Building intelligent systems. Delivering enterprise impact.</div>', unsafe_allow_html=True)
+left, right = st.columns([5, 1], vertical_alignment="center")
+with left:
+    st.markdown('<div class="eyebrow">AI Engineering & Leadership</div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero-title">Narayanan<br>Anbalagan</div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero-subtitle">Building intelligent systems. Delivering enterprise impact.</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="hero-copy">Engineering leader specializing in agentic AI, RAG, distributed platforms and enterprise software architecture.</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown("<br>", unsafe_allow_html=True)
+    st.markdown("📍 Columbus, Ohio, USA")
+with right:
+    st.markdown('<div class="initials">NA</div>', unsafe_allow_html=True)
+
+st.markdown("### At a glance")
+metric_columns = st.columns(2)
+metrics = [
+    ("20+", "Years of experience"),
+    ("16+", "Engineers mentored"),
+]
+for column, (value, label) in zip(metric_columns, metrics):
+    with column:
         st.markdown(
-            '<div class="hero-copy">Engineering leader specializing in agentic AI, RAG, distributed platforms and enterprise software architecture.</div>',
+            f'<div class="portfolio-card"><div class="metric-value">{value}</div><div class="metric-label">{label}</div></div>',
             unsafe_allow_html=True,
         )
-        st.markdown("<br>", unsafe_allow_html=True)
-        st.markdown("📍 Columbus, Ohio, USA")
-    with right:
-        st.markdown('<div class="initials">NA</div>', unsafe_allow_html=True)
 
-    st.markdown("### At a glance")
-    metric_columns = st.columns(2)
-    metrics = [
-        ("20+", "Years of experience"),
-        ("16+", "Engineers mentored"),
-    ]
-    for column, (value, label) in zip(metric_columns, metrics):
-        with column:
-            st.markdown(
-                f'<div class="portfolio-card"><div class="metric-value">{value}</div><div class="metric-label">{label}</div></div>',
-                unsafe_allow_html=True,
-            )
+st.markdown("### Engineering focus")
+st.markdown(
+    "`Agentic AI`　`Retrieval-Augmented Generation`　`Distributed Platforms`　`Enterprise Architecture`"
+)
 
-    st.markdown("### Engineering focus")
-    st.markdown(
-        "`Agentic AI`　`Retrieval-Augmented Generation`　`Distributed Platforms`　`Enterprise Architecture`"
-    )
+st.divider()
+st.markdown('<div class="eyebrow">Selected work</div>', unsafe_allow_html=True)
+st.header("Featured AI innovations")
+st.markdown('<p class="section-note">Applying AI and automation to high-impact engineering challenges.</p>', unsafe_allow_html=True)
 
-elif section == "AI innovations":
-    st.markdown('<div class="eyebrow">Selected work</div>', unsafe_allow_html=True)
-    st.title("Featured AI innovations")
-    st.markdown('<p class="section-note">Applying AI and automation to high-impact engineering challenges.</p>', unsafe_allow_html=True)
-
-    projects = [
-        {
-            "title": "Multi-Agent Engineering Platform",
-            "tech": "LangGraph · MCP · Jira · Splunk",
-            "impact": "50% reduction in engineering effort",
-            "description": "An agentic workflow connecting engineering tools to streamline investigation and delivery activities.",
-        },
-        {
-            "title": "Intelligent RAG Log Analysis",
-            "tech": "Embeddings · Vector search · LLMs",
-            "impact": "50K+ logs analyzed",
-            "description": "Retrieval-augmented analysis that helps teams find relevant signals across large volumes of logs.",
-        },
-        {
-            "title": "AI-Powered Observability",
-            "tech": "Analytics · Event processing · Automation",
-            "impact": "100K+ daily events",
-            "description": "An observability approach using analytics and automation to process operational event streams.",
-        },
-    ]
+projects = [
+    {
+        "title": "Chat-Based Healium Application",
+        "tech": "Heal · Jira · Splunk agents",
+        "impact": "50% less engineering effort · 5,000+ tests",
+        "description": "Developed a chat-based agentic web application that automatically repairs and rebuilds failed automation scripts.",
+    },
+    {
+        "title": "Multi-Agent Engineering Platform",
+        "tech": "LangGraph · MCP · Jira · Splunk",
+        "impact": "50% reduction in engineering effort",
+        "description": "An agentic workflow connecting engineering tools to streamline investigation and delivery activities.",
+    },
+    {
+        "title": "Intelligent RAG Log Analysis",
+        "tech": "Embeddings · Vector search · LLMs",
+        "impact": "50K+ logs analyzed",
+        "description": "Retrieval-augmented analysis that helps teams find relevant signals across large volumes of logs.",
+    },
+    {
+        "title": "AI-Powered Observability",
+        "tech": "Analytics · Event processing · Automation",
+        "impact": "100K+ daily events",
+        "description": "An observability approach using analytics and automation to process operational event streams.",
+    },
+]
+for start in range(0, len(projects), 3):
     project_columns = st.columns(3)
-    for column, project in zip(project_columns, projects):
+    for column, project in zip(project_columns, projects[start:start + 3]):
         with column:
             st.markdown(
                 f'''<div class="portfolio-card">
@@ -126,42 +128,42 @@ elif section == "AI innovations":
                 unsafe_allow_html=True,
             )
 
-elif section == "Career journey":
-    st.markdown('<div class="eyebrow">Experience</div>', unsafe_allow_html=True)
-    st.title("Career journey")
-    st.markdown('<p class="section-note">A progression through engineering, consulting and technical leadership.</p>', unsafe_allow_html=True)
+st.divider()
+st.markdown('<div class="eyebrow">Experience</div>', unsafe_allow_html=True)
+st.header("Career journey")
+st.markdown('<p class="section-note">A progression through engineering, consulting and technical leadership.</p>', unsafe_allow_html=True)
 
-    roles = [
-        ("JPMorgan Chase", "Senior Lead Engineer", "2018 – Present"),
-        ("Virtusa", "Lead Consultant", "2014 – 2018"),
-        ("Mindtree", "Technical Specialist", "2010 – 2013"),
-        ("Verizon", "Software Engineer", "2009 – 2010"),
-        ("CSC", "Software Engineer", "2006 – 2009"),
-    ]
-    for index, (company, title, dates) in enumerate(roles, start=1):
-        st.markdown(
-            f'''<div class="portfolio-card" style="margin-bottom: 12px;">
-                <span class="timeline-date">{index:02d} &nbsp;·&nbsp; {dates}</span>
-                <h3 style="margin: .45rem 0 .1rem;">{company}</h3>
-                <p style="margin: 0;">{title}</p>
-            </div>''',
-            unsafe_allow_html=True,
-        )
+roles = [
+    ("JPMorgan Chase", "Senior Lead Engineer", "2018 – Present"),
+    ("Virtusa", "Lead Consultant", "2014 – 2018"),
+    ("Mindtree", "Technical Specialist", "2010 – 2013"),
+    ("Verizon", "Software Engineer", "2009 – 2010"),
+    ("CSC", "Software Engineer", "2006 – 2009"),
+]
+for index, (company, title, dates) in enumerate(roles, start=1):
+    st.markdown(
+        f'''<div class="portfolio-card" style="margin-bottom: 12px;">
+            <span class="timeline-date">{index:02d} &nbsp;·&nbsp; {dates}</span>
+            <h3 style="margin: .45rem 0 .1rem;">{company}</h3>
+            <p style="margin: 0;">{title}</p>
+        </div>''',
+        unsafe_allow_html=True,
+    )
 
-else:
-    st.markdown('<div class="eyebrow">Learning & credentials</div>', unsafe_allow_html=True)
-    st.title("Credentials")
-    credential_columns = st.columns(2)
-    with credential_columns[0]:
-        st.markdown(
-            '<div class="portfolio-card"><p class="eyebrow">Cloud</p><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services</p></div>',
-            unsafe_allow_html=True,
-        )
-    with credential_columns[1]:
-        st.markdown(
-            '<div class="portfolio-card"><p class="eyebrow">Business education</p><h3>MBA</h3><p>Wilmington University</p><p class="impact">Expected January 2027</p></div>',
-            unsafe_allow_html=True,
-        )
+st.divider()
+st.markdown('<div class="eyebrow">Learning & credentials</div>', unsafe_allow_html=True)
+st.header("Credentials")
+credential_columns = st.columns(2)
+with credential_columns[0]:
+    st.markdown(
+        '<div class="portfolio-card"><p class="eyebrow">Cloud</p><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services</p></div>',
+        unsafe_allow_html=True,
+    )
+with credential_columns[1]:
+    st.markdown(
+        '<div class="portfolio-card"><p class="eyebrow">Business education</p><h3>MBA</h3><p>Wilmington University</p><p class="impact">Expected January 2027</p></div>',
+        unsafe_allow_html=True,
+    )
 
 st.markdown("<br><hr>", unsafe_allow_html=True)
 st.caption("AI Engineering · Architecture · Leadership")
